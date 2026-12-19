@@ -1,0 +1,13 @@
+#!/bin/zsh
+
+cd -- "${0:A:h}" || exit 1
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Python 3 is required. Install it from https://www.python.org/ or run: xcode-select --install"
+  read -r "?Press Return to close..."
+  exit 1
+fi
+
+python3 ./install_fm27_faces_mac.py install "$@"
+status=$?
+read -r "?Press Return to close..."
+exit $status

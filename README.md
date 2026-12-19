@@ -35,6 +35,8 @@ Already on v1.0? No need to uninstall: just run the new installer, it replaces t
 
 ## Install (about 2 minutes)
 
+### Windows
+
 1. **Close FM27** completely.
 2. Unzip the pack anywhere and double-click **`INSTALL.bat`**. It finds the game, backs up the original files and installs the mod.
 3. In FM27, open **Preferences** and tick the option to use **pre-generated images of players and staff** instead of dynamically generated ones.
@@ -43,7 +45,22 @@ Already on v1.0? No need to uninstall: just run the new installer, it replaces t
 **After a Steam update:** Steam restores the original files, so just run `INSTALL.bat` again.
 **Uninstall:** run `UNINSTALL.bat` with FM closed and everything goes back to the original.
 
-Requirements: FM27 on PC (Windows), about 1.2 GB of free disk space. Works with the **Steam** version and, as confirmed by a player, the **Xbox Game Pass** version.
+### macOS
+
+1. **Close FM27** completely and unzip the pack.
+2. Copy `INSTALL_MAC.command`, `UNINSTALL_MAC.command`, and `install_fm27_faces_mac.py` into the unzipped pack folder (next to `portraits_assets_all.bundle`) if they are not already included, then double-click **`INSTALL_MAC.command`**. The first run can require **Python 3**; if prompted, install the Command Line Tools or Python from python.org.
+3. If macOS blocks the file, open **System Settings > Privacy & Security** and choose **Open Anyway**.
+4. In FM27, open **Preferences**, enable pre-generated player and staff images, then restart the game.
+
+The installer detects standard `/Applications` and Steam locations (including custom Steam libraries), checks the pack and game version, backs up the original bundle and catalogs, and updates macOS Addressables caches. For a non-standard location, run it from Terminal as:
+
+```sh
+python3 install_fm27_faces_mac.py install --game-dir "/path/to/fm.app"
+```
+
+**Uninstall:** close FM27 and double-click `UNINSTALL_MAC.command`.
+
+Requirements: FM27 on Windows or macOS, about 1.2 GB of free disk space. The Windows installer works with the **Steam** version and, as confirmed by a player, the **Xbox Game Pass** version.
 
 **Game Pass / other versions:** if the installer can't find the game, it asks for the game folder. For Game Pass, enter `C:\XboxGames\Football Manager 27\Content` (adjust the drive if you installed it elsewhere).
 
@@ -86,13 +103,21 @@ Les **14 000 portraits générés** de Football Manager 27 (newgens, staff, entr
 
 **Téléchargement :** la **V2.3** pour FM27 27.2.0 (~510 Mo) : **[FM27-Photoreal-Faces-v2-progression.zip](https://github.com/amnesix-nt/FM27-Photorealistic-Faces/releases/tag/v2-progression)**, avec 13 311 portraits V2 et les 689 nouveaux visages de la 27.2.0 (agrandis pour l'instant, version photoréaliste à venir). Jeu pas encore à jour ? Prenez la [v2.0.1](https://github.com/amnesix-nt/FM27-Photorealistic-Faces/releases/tag/v2.0.1). Les anciennes versions sont dans les [Releases](../../releases). Vous aviez la v1.0 ? Pas besoin de la désinstaller : lancez le nouvel installateur, il la remplace.
 
-**Installation :**
+**Installation Windows :**
 1. Fermez FM27.
 2. Dézippez le pack et double-cliquez sur **`INSTALLER.bat`**.
 3. Dans les Préférences de FM27, cochez « Utilisez des images pré-générées des joueurs et du personnel plutôt que des images générées dynamiquement ».
 4. Redémarrez FM.
 
 Après une mise à jour Steam, relancez `INSTALLER.bat`. Pour désinstaller : `DESINSTALLER.bat` (FM fermé). Il faut FM27 sur PC (Windows) et environ 1,2 Go d'espace libre. Marche avec la version **Steam** et, d'après un joueur, la version **Xbox Game Pass**.
+
+**Installation macOS :**
+1. Fermez complètement FM27 et dézippez le pack.
+2. Placez `INSTALL_MAC.command`, `UNINSTALL_MAC.command` et `install_fm27_faces_mac.py` dans le dossier dézippé du pack (à côté de `portraits_assets_all.bundle`) s'ils n'y sont pas déjà, puis double-cliquez sur **`INSTALL_MAC.command`**. **Python 3** est nécessaire ; installez les Command Line Tools si macOS le demande.
+3. Si macOS bloque le fichier, ouvrez **Réglages Système > Confidentialité et sécurité**, puis choisissez **Ouvrir quand même**.
+4. Dans les préférences de FM27, activez les images pré-générées des joueurs et du personnel, puis redémarrez le jeu.
+
+L'installateur vérifie la version, sauvegarde les fichiers d'origine et met à jour les caches Addressables de macOS. Pour une installation non standard, utilisez dans Terminal : `python3 install_fm27_faces_mac.py install --game-dir "/chemin/vers/fm.app"`. Pour désinstaller avec FM fermé, double-cliquez sur `UNINSTALL_MAC.command`.
 
 **Game Pass / autres versions :** si l'installateur ne trouve pas le jeu, il demande son dossier. Pour le Game Pass, indiquez `C:\XboxGames\Football Manager 27\Content` (changez la lettre du lecteur si le jeu est ailleurs).
 
